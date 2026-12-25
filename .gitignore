@@ -1,0 +1,5 @@
+# Internal reference files — not part of the website
+*.docx
+*.pdf
+WhatsApp Image*
+.vercel
