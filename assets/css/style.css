@@ -1569,3 +1569,23 @@ a.btn:hover svg { transform: none; }
 .cta h2, .cta p { text-shadow: none; }
 /* Nav: no underline — active page shown by green text only */
 .nav__link::after { display: none !important; }
+
+/* Feedback round — smaller welcome, testimonials and About text */
+.welcome .title { font-size: calc(clamp(30px, 4vw, 46px) - 7px); }
+.welcome p, .welcome__more { font-size: 16.5px; }
+.testi__item.is-active { grid-template-columns: 140px 1fr; column-gap: 32px; }
+.testi__item img { width: 140px; height: 140px; }
+.testi__item h3 { font-size: 20px; }
+.testi__item blockquote { font-size: 15.5px; line-height: 1.65; }
+.page-about .lead, .page-about p { font-size: 16.5px; }
+.page-about .founder-kural p { font-size: 25px; }
+
+/* Contact: two maps — Tirunelveli and Chennai */
+.map-embed--two { display: grid; grid-template-columns: 1fr 1fr; gap: 0; line-height: normal; }
+.map-embed--two figure { margin: 0; position: relative; }
+.map-embed--two figcaption { position: absolute; z-index: 1; left: 12px; bottom: 12px; background: #fff; color: var(--navy); font-size: 13.5px; font-weight: 600; padding: 6px 12px; box-shadow: 0 2px 8px rgba(0,0,0,.15); }
+.map-embed--two iframe { display: block; }
+@media (max-width: 720px) { .map-embed--two { grid-template-columns: 1fr; } }
+
+/* Footer social icons in one row */
+.social { flex-wrap: wrap; gap: 10px; }
