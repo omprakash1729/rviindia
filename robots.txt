@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /launch.html
+
+Sitemap: https://rviindia.com/sitemap.xml
