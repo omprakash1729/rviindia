@@ -1604,3 +1604,9 @@ a.btn:hover svg { transform: none; }
   .vrow .head .vrow__img { max-height: 320px; }
   .vrow > .head { order: -1; }
 }
+
+/* Service page intro image: fit the screen with breathing room */
+.page-service .section--first { padding-bottom: 56px; }
+.page-service .split__media { display: flex; justify-content: center; }
+.page-service .split__media img { width: auto; max-width: 100%; max-height: min(460px, calc(100vh - var(--header-h) - 140px)); object-fit: contain; }
+@media (max-width: 860px) { .page-service .split__media img { max-height: 320px; } }
