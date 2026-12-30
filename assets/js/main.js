@@ -128,47 +128,27 @@
     revealEls.forEach(function (el) { el.classList.add("is-visible"); });
   }
 
-  /* ---------- Enquiry form: opens the visitor's mail app ---------- */
-  var form = document.querySelector("[data-enquiry]");
-  if (form) {
-    form.addEventListener("submit", function (e) {
+  /* ---------- Enquiry and careers forms: sent by the site's own mail function (/api/send) ---------- */
+  document.querySelectorAll("[data-enquiry], [data-career]").forEach(function (f) {
+    var btn = f.querySelector('[type="submit"]'), label = btn ? btn.firstChild.nodeValue : "";
+    var ok = f.querySelector("[data-sent]"), err = f.querySelector("[data-err]");
+    f.addEventListener("submit", function (e) {
       e.preventDefault();
-      if (!form.reportValidity()) return;
-      var f = new FormData(form);
-      var subject = "Website enquiry: " + (f.get("service") || "General") + " (" + f.get("name") + ")";
-      var body =
-        "Name: " + f.get("name") + "\n" +
-        "Phone: " + (f.get("phone") || "-") + "\n" +
-        "Email: " + f.get("email") + "\n" +
-        "Interested in: " + (f.get("service") || "-") + "\n\n" +
-        f.get("message");
-      window.location.href = "mailto:info@rviindia.com?subject=" + encodeURIComponent(subject) +
-        "&body=" + encodeURIComponent(body);
+      var cv = f.querySelector('[name="resume"]');
+      if (cv) {
+        cv.setCustomValidity("");
+        if (cv.files[0] && cv.files[0].size > 4 * 1024 * 1024) cv.setCustomValidity("Please choose a file under 4 MB.");
+      }
+      if (!f.reportValidity()) return;
+      ok.hidden = true; err.hidden = true;
+      btn.disabled = true; btn.firstChild.nodeValue = "Sending\u2026 ";
+      fetch(f.action, { method: "POST", body: new FormData(f) })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { if (!r.ok || !d.ok) throw new Error(d.error || "send failed"); }); })
+        .then(function () { f.reset(); ok.hidden = false; ok.scrollIntoView({ block: "center", behavior: "smooth" }); })
+        .catch(function () { err.textContent = "Sorry, your message could not be sent. Please email us at admin@rviindia.com."; err.hidden = false; })
+        .then(function () { btn.disabled = false; btn.firstChild.nodeValue = label; });
     });
-  }
-
-  /* ---------- Careers form (opens the visitor's email app) ---------- */
-  var career = document.querySelector("[data-career]");
-  if (career) {
-    career.addEventListener("submit", function (e) {
-      e.preventDefault();
-      var cv = career.querySelector('[name="resume"]');
-      cv.setCustomValidity("");
-      if (cv.files[0] && cv.files[0].size > 5 * 1024 * 1024) cv.setCustomValidity("Please choose a file under 5 MB.");
-      if (!career.reportValidity()) return;
-      var f = new FormData(career);
-      var body =
-        "Name: " + f.get("name") + "\n" +
-        "Phone: " + f.get("phone") + "\n" +
-        "Email: " + f.get("email") + "\n" +
-        "Area of interest: " + f.get("area") + "\n" +
-        "Resume: " + cv.files[0].name + " (please find attached)\n\n" +
-        f.get("message");
-      window.location.href = "mailto:info@rviindia.com?subject=" +
-        encodeURIComponent("Job application: " + f.get("area") + " (" + f.get("name") + ")") +
-        "&body=" + encodeURIComponent(body);
-    });
-  }
+  });
 
   /* ---------- Testimonials: dots and auto-play once there are two or more ---------- */
   var testi = document.querySelector("[data-testimonials]");

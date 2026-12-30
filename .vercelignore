@@ -8,3 +8,4 @@ WhatsApp Image*
 .git
 .gitignore
 .vercelignore
+node_modules

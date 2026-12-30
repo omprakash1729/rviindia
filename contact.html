@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Lora:ital,wght@0,400;0,600;1,400&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=18">
+<link rel="stylesheet" href="assets/css/style.css?v=20">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -24,7 +24,7 @@
       <ul class="nav__list">
         <li class="nav__item has-dropdown"><a class="nav__link" href="about.html">About <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a><ul class="dropdown"><li><a href="about.html#founder">Our Founder</a></li><li><a href="about.html#journey">Our Journey</a></li><li><a href="about.html#vision">Vision &amp; Values</a></li><li><a href="about.html#leadership">Leadership</a></li></ul></li><li class="nav__item"><a class="nav__link" href="projects.html">Projects</a></li><li class="nav__item has-dropdown"><a class="nav__link" href="services.html">Services <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a><ul class="dropdown"><li><a href="service-pmc.html">PMC</a></li><li><a href="service-construction.html">Construction</a></li><li><a href="service-land.html">Developers &amp; Promoters</a></li><li><a href="service-bd.html">BD</a></li></ul></li><li class="nav__item has-dropdown"><a class="nav__link" href="clients.html">Clients <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a><ul class="dropdown"><li><a href="clients.html#clients">Our Clients</a></li><li><a href="clients.html#credentials">Certifications &amp; Memberships</a></li></ul></li><li class="nav__item"><a class="nav__link" href="csr.html">CSR</a></li><li class="nav__item"><a class="nav__link" href="careers.html">Careers</a></li>
       </ul>
-      <div class="nav__auth" data-auth><a class="nav__login" href="#login" data-auth-open="login">Login</a><a class="btn nav__signup" href="#signup" data-auth-open="signup">Sign Up</a></div>
+      <div class="nav__auth"><a class="nav__link nav__contact is-active" href="contact.html" aria-current="page">Contact Us</a></div>
     </nav>
   </div>
 </header>
@@ -51,7 +51,9 @@
         </ul>
       </div>
     </div>
-    <form class="form reveal reveal-d1" data-enquiry novalidate>
+    <form class="form reveal reveal-d1" data-enquiry action="/api/send" method="POST" enctype="multipart/form-data" novalidate>
+      <input type="hidden" name="form" value="enquiry">
+      <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <h1 class="title" style="font-size:34px">Send us a <span>message</span></h1>
       <div class="form__grid">
         <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" required autocomplete="name"></div>
@@ -65,7 +67,9 @@
         <div class="field field--full"><label for="f-msg">Message</label><textarea id="f-msg" name="message" required></textarea></div>
       </div>
       <button class="btn" type="submit" style="margin-top:22px">Send Enquiry <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-      <p class="form__note">Sending opens your email app with the message ready to send to info@rviindia.com.</p>
+      <p class="form__note">Your message goes directly to our team at admin@rviindia.com.</p>
+      <p class="form__err" data-err hidden></p>
+      <p class="form__ok" data-sent hidden>Thank you! Your message has been sent. We&rsquo;ll get back to you soon.</p>
     </form>
   </div>
 </section>
@@ -126,6 +130,6 @@
   </div>
 </footer>
 <button class="to-top" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
-<script src="assets/js/main.js?v=7" defer></script>
+<script src="assets/js/main.js?v=9" defer></script>
 </body>
 </html>
